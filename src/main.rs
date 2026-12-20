@@ -2,26 +2,61 @@ use std::io;
 
 fn main() {
 
-    let mut nome = String::new();
-    let mut idade = String::new();
-    let mut media = String::new();
+//     let mut nome = String::new();
+//     let mut entrada_idade = String::new();
+//     let mut entrada_media = String::new();
+//
+//     println!("Digite seu nome: ");
+//
+//     io::stdin().read_line(&mut nome).unwrap();
+//
+//     let nome_limpo = nome.trim();
+//
+//     println!("Digite sua idade: ");
+//
+//     io::stdin().read_line(&mut entrada_idade).unwrap();
+//
+//     let idade: u32 = entrada_idade.trim().parse().unwrap();
+//
+//     println!("Digite a sua Media: ");
+//
+//     io::stdin().read_line(&mut entrada_media).unwrap();
+//
+//     let media: f64 = entrada_media.trim().parse().unwrap();
+//
+//     let situacao = if media >= 7.0 {
+//         "Aprovado"
+//     } else if media >= 5.0 {
+//         "Recuperacao"
+//     } else {
+//         "Reprovado"
+//     };
+//
+//     println!("Seu nome: {nome_limpo}
+// Sua Idade: {idade}
+// Sua Media: {media:.2}
+// Situacao: {situacao}");
 
-    println!("Digite seu nome: ");
+    loop {
+        println!("
+===Student Manger===
 
-    io::stdin().read_line(&mut nome).unwrap();
+1 - Cadastro de Alunos
+2 - Sair"
+        );
 
-    let nome_limpo = nome.trim();
+        let mut opcao = String::new();
 
-    println!("Digite sua idade: ");
+        io::stdin().read_line(&mut opcao).unwrap();
 
-    io::stdin().read_line(&mut idade).unwrap();
+        let opcao = opcao.trim();
 
-    println!("Digite a sua Media: ");
+        if opcao == "1" { println!("Inciando Cadastro...") }
+        else if opcao == "2" { println!("Encerrando Programa..."); break }
+        else { println!("Opcao Invalida") }
 
-    io::stdin().read_line(&mut media).unwrap();
 
-    println!("Seu nome: {nome_limpo}
-Sua Idade: {idade}
-Sua Media: {media:.2}");
-
+    }
 }
+
+

@@ -1,3 +1,4 @@
+use std::collections::HashMap;
 use std::io;
 
 fn main() {
@@ -37,26 +38,43 @@ fn main() {
 // Sua Media: {media:.2}
 // Situacao: {situacao}");
 
-    loop {
-        println!("
-===Student Manger===
+//     loop {
+//         println!("
+// ===Student Manger===
+//
+// 1 - Cadastro de Alunos
+// 2 - Sair"
+//         );
+//
+//         let mut opcao = String::new();
+//
+//         io::stdin().read_line(&mut opcao).unwrap();
+//
+//         let opcao = opcao.trim();
+//
+//         if opcao == "1" { println!("Inciando Cadastro...") } else if opcao == "2" {
+//             println!("Encerrando Programa...");
+//             break
+//         } else { println!("Opcao Invalida") }
+//     }
 
-1 - Cadastro de Alunos
-2 - Sair"
-        );
+         let mut notas = vec![8.0, 7.5, 9.0, 6.5];
 
-        let mut opcao = String::new();
+        println!("{}", notas[0]);
 
-        io::stdin().read_line(&mut opcao).unwrap();
+        notas.push(9.0);
+        notas.remove(1);
 
-        let opcao = opcao.trim();
+        println!("{notas:?}");
 
-        if opcao == "1" { println!("Inciando Cadastro...") }
-        else if opcao == "2" { println!("Encerrando Programa..."); break }
-        else { println!("Opcao Invalida") }
+        let mut estoque: HashMap<String,u32> = HashMap::new();
 
+        estoque.insert(String::from("Teclado"), 34);
 
-    }
+        for (prod, quant) in &estoque {
+            println!("{prod}: {quant}")
+        }
+
 }
 
 

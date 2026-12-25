@@ -1,48 +1,51 @@
 use std::collections::HashMap;
 use std::io;
 
-struct Aluno {
+#[derive(Debug)]
+struct Produto {
     nome: String,
-    idade: u32,
-    media: f64,
-
+    preco: f64,
+    quantidade: u32,
 }
 
-impl Aluno {
-
-    fn aprovado(&self) -> bool {
-        self.media >= 7.0 && self.idade < 18
-
-    }
-
-    fn atualizar_media(&mut self, nova_media: f64) -> f64 {
-        self.media = nova_media;
-        nova_media
-    }
-
-    fn new(nome: String, idade: u32, media: f64) -> Self {
+impl Produto {
+    fn new(nome: String, preco: f64, quantidade: u32) -> Self {
         Self {
             nome,
-            idade,
-            media,
+            preco,
+            quantidade,
         }
     }
 
+    fn valor_total(&self) -> f64 {
+        self.preco * self.quantidade as f64
+    }
+
+    fn is_ready(&self) -> bool {
+        self.quantidade > 0
+    }
+
+    fn update_quantity(&mut self, new_quantity: u32) {
+        self.quantidade = new_quantity
+    }
 }
+
+
 
 
 
 
 fn main() {
 
-    let aluno = Aluno{
-        nome: String::from("Natan"),
-        idade: 19,
-        media: 8.5
-    };
+let mut produtos: Vec<Produto> = vec![];
 
-    println!("{}{}{}", aluno.nome, aluno.idade, aluno.media);
-    println!("{}",aluno.aprovado())
+    produtos.push(Produto::new(String::from("Cacetinho"), 12.00, 90));
+    produtos.push(Produto::new(String::from("Cacete"), 19.00, 20));
+    produtos.push(Produto::new(String::from("Cacetao"), 25.00, 1));
+
+    for prod in produtos {
+        println!("{:?}", prod);
+    }
 
 
 }

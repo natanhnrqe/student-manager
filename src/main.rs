@@ -45,6 +45,7 @@ let mut produtos: Vec<Produto> = vec![];
 
     for prod in produtos {
         println!("{:?}", prod);
+
     }
 
 

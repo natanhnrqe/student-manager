@@ -20,40 +20,65 @@ struct Produto {
 impl Produto {
     /// Crie um Produto. Converta `nome` para String.
     fn new(nome: &str, preco: f64, quantidade: u32) -> Self {
-        todo!("use Self {{ ... }}")
+        Self {
+            nome: nome.to_string(),
+            preco,
+            quantidade,
+        }
     }
 
     /// Preço total em estoque: preco * quantidade.
     fn valor_total(&self) -> f64 {
-        todo!("converta quantidade para f64")
+        self.preco * self.quantidade as f64
     }
 
     /// true se ainda houver quantidade em estoque.
     fn is_disponivel(&self) -> bool {
-        todo!()
+        self.quantidade > 0
     }
 
     /// Atualize a quantidade em estoque.
     fn atualizar_quantidade(&mut self, nova_quantidade: u32) {
-        todo!()
+        self.quantidade = nova_quantidade;
     }
 }
 
 /// Média das notas. Se o slice estiver vazio, retorne 0.0.
 fn media_notas(notas: &[f64]) -> f64 {
-    todo!()
+    if notas.is_empty() {
+        return 0.0;
+    }
+
+    let mut soma = 0.0;
+    for nota in notas {
+        soma += *nota;
+    }
+
+    soma / notas.len() as f64
 }
 
 /// Conte quantas vezes cada palavra aparece no texto (palavras separadas por
 /// espaços, ignorando espaços extras).
 /// Retorne um HashMap palavra -> contador.
 fn contar_frequencia(texto: &str) -> HashMap<String, usize> {
-    todo!("dica: use entry(...).or_insert(0)")
+    let mut contagem: HashMap<String, usize> = HashMap::new();
+
+    for palavra in texto.split_whitespace() {
+        *contagem.entry(palavra.to_string()).or_insert(0) += 1;
+    }
+
+    contagem
 }
 
 /// Some o valor_total de todos os produtos, sem consumir o Vec.
 fn valor_estoque(produtos: &[Produto]) -> f64 {
-    todo!()
+    let mut total = 0.0;
+
+    for produto in produtos {
+        total += produto.valor_total();
+    }
+
+    total
 }
 
 fn main() {

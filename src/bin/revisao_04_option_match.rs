@@ -10,6 +10,8 @@
 
 use std::collections::HashMap;
 
+use crate::Situacao::{Aprovado, Recuperacao, Reprovado, SemNota};
+
 #[derive(Debug, PartialEq, Eq)]
 enum Situacao {
     Aprovado,
@@ -22,17 +24,22 @@ enum Situacao {
 /// Retorne Some(nota) se existir e None se não existir.
 /// Dica: HashMap::get devolve Option<&f64>; use `.copied()`.
 fn buscar_nota(alunos: &HashMap<String, f64>, nome: &str) -> Option<f64> {
-    todo!()
+    alunos.get(nome).copied()
 }
 
 /// Retorne o primeiro número par do slice, se existir.
 fn primeiro_par(valores: &[i32]) -> Option<i32> {
-    todo!()
+    for val in valores {
+        if *val % 2 == 0 {
+            return Some(*val);
+        }
+    }
+    None
 }
 
 /// Retorne Some(a / b) se `b` não for zero; caso contrário, None.
 fn dividir_seguro(a: f64, b: f64) -> Option<f64> {
-    todo!()
+    if b != 0.0 { Some(a / b) } else { None }
 }
 
 /// Classifique a nota usando `match` em Option, com guardas:
@@ -41,7 +48,12 @@ fn dividir_seguro(a: f64, b: f64) -> Option<f64> {
 /// - Some(n) com n >= 5.0 -> Recuperacao
 /// - qualquer outro Some -> Reprovado
 fn situacao(nota: Option<f64>) -> Situacao {
-    todo!("use match com guardas (if)")
+    match nota {
+        Some(n) if n >= 7.0 => Aprovado,
+        Some(n) if n >= 5.0 => Recuperacao,
+        Some(_) => Reprovado,
+        None => SemNota,
+    }
 }
 
 #[derive(Debug, PartialEq)]
@@ -54,13 +66,16 @@ enum Forma {
 /// Círculo: PI * raio * raio (use std::f64::consts::PI)
 /// Retângulo: largura * altura
 fn area(forma: &Forma) -> f64 {
-    todo!()
+    match forma {
+        Forma::Circulo(raio) => std::f64::consts::PI * raio * raio,
+        Forma::Retangulo { largura, altura } => largura * altura,
+    }
 }
 
 /// Retorne o valor dentro de Some, ou 0 se for None.
 /// Resolva usando `if let`.
 fn valor_ou_zero(valor: Option<i32>) -> i32 {
-    todo!("use if let ... else")
+    if let Some(n) = valor { n } else { 0 }
 }
 
 fn main() {

@@ -1,6 +1,6 @@
-# Revisão de Rust — da base até `Option`
+# Revisão de Rust — fundamentos
 
-Material curto para revisar o que você já viu antes de seguir para `Option` e `Result` com mais profundidade.
+Material curto para revisar a base da linguagem: fundamentos, ownership, structs, coleções, `Option`, `match` e `Result`.
 
 ## Ordem sugerida
 
@@ -10,6 +10,7 @@ Material curto para revisar o que você já viu antes de seguir para `Option` e 
 | 2. Ownership e borrowing | [02_ownership_borrowing.md](02_ownership_borrowing.md) | `src/bin/revisao_02_ownership.rs` |
 | 3. Structs e coleções | [03_structs_colecoes.md](03_structs_colecoes.md) | `src/bin/revisao_03_structs_colecoes.rs` |
 | 4. Enums, `Option` e `match` | [04_option_match.md](04_option_match.md) | `src/bin/revisao_04_option_match.rs` |
+| 5. `Result` e erros | [05_result_erros.md](05_result_erros.md) | `src/bin/revisao_05_result_erros.rs` |
 
 ## Como estudar
 
@@ -22,6 +23,7 @@ cargo test --bin revisao_01_fundamentos
 cargo test --bin revisao_02_ownership
 cargo test --bin revisao_03_structs_colecoes
 cargo test --bin revisao_04_option_match
+cargo test --bin revisao_05_result_erros
 ```
 
 Para rodar um teste específico:
@@ -42,4 +44,5 @@ Não precisa decorar tudo de primeira. O importante é conseguir explicar:
 - por que um valor foi movido ou emprestado;
 - quando um método precisa de `&self` e quando precisa de `&mut self`;
 - o que `HashMap::get` devolve;
-- por que `match` em `Option` precisa tratar `Some` e `None`.
+- por que `match` em `Option` precisa tratar `Some` e `None`;
+- a diferença entre `Option` e `Result`, e quando usar `?`.

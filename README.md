@@ -4,6 +4,6 @@ Projeto de estudos em Rust.
 
 ## Revisão
 
-Material de revisão da base até `Option`, com guias e exercícios:
+Material de revisão dos fundamentos da linguagem, com guias e exercícios:
 
-- [Revisão: da base até Option](revisao/README.md)
+- [Revisão: fundamentos de Rust](revisao/README.md)

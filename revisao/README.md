@@ -2,6 +2,8 @@
 
 Material curto para revisar a base da linguagem: fundamentos, ownership, structs, coleções, `Option`, `match` e `Result`.
 
+- [Roadmap até a API + GPUI](ROADMAP.md)
+
 ## Ordem sugerida
 
 | Módulo | Guia | Exercícios |
@@ -11,6 +13,7 @@ Material curto para revisar a base da linguagem: fundamentos, ownership, structs
 | 3. Structs e coleções | [03_structs_colecoes.md](03_structs_colecoes.md) | `src/bin/revisao_03_structs_colecoes.rs` |
 | 4. Enums, `Option` e `match` | [04_option_match.md](04_option_match.md) | `src/bin/revisao_04_option_match.rs` |
 | 5. `Result` e erros | [05_result_erros.md](05_result_erros.md) | `src/bin/revisao_05_result_erros.rs` |
+| 6. Iterators, closures e combinators | [06_iterators_closures.md](06_iterators_closures.md) | `src/bin/revisao_06_iterators_closures.rs` |
 
 ## Como estudar
 
@@ -24,6 +27,7 @@ cargo test --bin revisao_02_ownership
 cargo test --bin revisao_03_structs_colecoes
 cargo test --bin revisao_04_option_match
 cargo test --bin revisao_05_result_erros
+cargo test --bin revisao_06_iterators_closures
 ```
 
 Para rodar um teste específico:
@@ -45,4 +49,5 @@ Não precisa decorar tudo de primeira. O importante é conseguir explicar:
 - quando um método precisa de `&self` e quando precisa de `&mut self`;
 - o que `HashMap::get` devolve;
 - por que `match` em `Option` precisa tratar `Some` e `None`;
-- a diferença entre `Option` e `Result`, e quando usar `?`.
+- a diferença entre `Option` e `Result`, e quando usar `?`;
+- quando um iterator é lazy e quando um consumidor dispara a execução.

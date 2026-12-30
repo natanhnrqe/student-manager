@@ -13,7 +13,11 @@ use std::collections::HashMap;
 /// Retorne Ok(a / b) se `b` for diferente de zero.
 /// Caso contrário, retorne Err com a mensagem "divisão por zero".
 fn dividir(a: f64, b: f64) -> Result<f64, String> {
-    todo!("use if/else e Ok/Err")
+    if b != 0.0 {
+        Ok(a / b)
+    } else {
+        Err("divisão por zero".to_string())
+    }
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -28,20 +32,34 @@ enum ErroIdade {
 /// - se o parse falhar, retorne Err(ErroIdade::NaoEhNumero);
 /// - se der certo, retorne Ok(idade).
 fn parse_idade(entrada: &str) -> Result<u32, ErroIdade> {
-    todo!("use trim, if e match no parse")
+    let texto = entrada.trim();
+
+    if texto.is_empty() {
+        return Err(ErroIdade::Vazia);
+    }
+
+    match texto.parse::<u32>() {
+        Ok(cov) => Ok(cov),
+        Err(_) => Err(ErroIdade::NaoEhNumero),
+    }
 }
 
 /// Some dois textos numéricos usando o operador `?`.
 /// Dica: faça trim e parse::<u32>() em cada um, use `?` e depois Ok(a + b).
 fn somar_textos(a: &str, b: &str) -> Result<u32, std::num::ParseIntError> {
-    todo!("use ? nos dois parses e Ok(a + b)")
+    let a = a.trim().parse::<u32>()?;
+    let b = b.trim().parse::<u32>()?;
+    Ok(a + b)
 }
 
 /// Busque a nota de um aluno pelo nome.
 /// - Se existir, retorne Ok(nota).
 /// - Se não existir, retorne Err("aluno não encontrado").
 fn buscar_nota(alunos: &HashMap<String, f64>, nome: &str) -> Result<f64, String> {
-    todo!("use match em alunos.get(nome)")
+    match alunos.get(nome) {
+        Some(alu) => Ok(*alu),
+        None => Err("aluno não encontrado".to_string()),
+    }
 }
 
 /// Valide uma nota que pode ou não existir:
@@ -49,7 +67,11 @@ fn buscar_nota(alunos: &HashMap<String, f64>, nome: &str) -> Result<f64, String>
 /// - Some(n) com 0.0 <= n <= 10.0 -> Ok(n)
 /// - Some(n) fora desse intervalo -> Err("nota fora do intervalo")
 fn validar_nota(nota: Option<f64>) -> Result<f64, String> {
-    todo!("use match em Option com guarda (if)")
+    match nota {
+        None => Err("nota ausente".to_string()),
+        Some(nt) if 0.0 <= nt && nt <= 10.0 => Ok(nt),
+        Some(nt) => Err("nota fora do intervalo".to_string()),
+    }
 }
 
 fn main() {

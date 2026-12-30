@@ -9,6 +9,8 @@ Um iterator é uma sequência de itens que pode ser percorrida. Coleções como 
 ```rust
 let numeros = vec![10, 20, 30];
 
+
+
 for n in &numeros {        // n: &i32
     println!("{n}");
 }

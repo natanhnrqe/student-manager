@@ -19,18 +19,20 @@ struct Pedido {
 /// Retorne os nomes dos clientes na ordem dos pedidos.
 /// Use `iter`, `map` e `collect` (precisa clonar o nome para criar String dona).
 fn nomes_dos_clientes(pedidos: &[Pedido]) -> Vec<String> {
-    todo!("iter -> map -> collect")
+    let clientes = pedidos.iter().map(|n| n.cliente.clone()).collect();
+    clientes
 }
 
 /// Conte quantos pedidos têm valor estritamente maior que `minimo`.
 fn contar_acima_de(pedidos: &[Pedido], minimo: f64) -> usize {
-    todo!("iter -> filter -> count")
+    let ui: usize = pedidos.iter().filter(|c| c.valor > minimo).count();
+    ui
 }
 
 /// Some o valor somente dos pedidos já entregues.
 /// Se não houver pedidos entregues, retorne 0.0.
 fn total_entregues(pedidos: &[Pedido]) -> f64 {
-    todo!("iter -> filter -> map -> sum")
+    pedidos.iter().filter(|e| e.entregue).map(|p| p.valor).sum()
 }
 
 /// Retorne o nome do primeiro cliente com pedido ainda não entregue.
@@ -84,7 +86,11 @@ mod tests {
         let pedidos = pedidos_exemplo();
         assert_eq!(
             nomes_dos_clientes(&pedidos),
-            vec![String::from("Ana"), String::from("Bruno"), String::from("Carla")]
+            vec![
+                String::from("Ana"),
+                String::from("Bruno"),
+                String::from("Carla")
+            ]
         );
         assert!(nomes_dos_clientes(&[]).is_empty());
     }

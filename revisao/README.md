@@ -14,6 +14,7 @@ Material curto para revisar a base da linguagem: fundamentos, ownership, structs
 | 4. Enums, `Option` e `match` | [04_option_match.md](04_option_match.md) | `src/bin/revisao_04_option_match.rs` |
 | 5. `Result` e erros | [05_result_erros.md](05_result_erros.md) | `src/bin/revisao_05_result_erros.rs` |
 | 6. Iterators, closures e combinators | [06_iterators_closures.md](06_iterators_closures.md) | `src/bin/revisao_06_iterators_closures.rs` |
+| 7. Traits, generics e lifetimes | [07_traits_generics_lifetimes.md](07_traits_generics_lifetimes.md) | `src/bin/revisao_07_traits_generics.rs` |
 
 ## Como estudar
 
@@ -28,6 +29,7 @@ cargo test --bin revisao_03_structs_colecoes
 cargo test --bin revisao_04_option_match
 cargo test --bin revisao_05_result_erros
 cargo test --bin revisao_06_iterators_closures
+cargo test --bin revisao_07_traits_generics
 ```
 
 Para rodar um teste específico:
@@ -50,4 +52,5 @@ Não precisa decorar tudo de primeira. O importante é conseguir explicar:
 - o que `HashMap::get` devolve;
 - por que `match` em `Option` precisa tratar `Some` e `None`;
 - a diferença entre `Option` e `Result`, e quando usar `?`;
-- quando um iterator é lazy e quando um consumidor dispara a execução.
+- quando um iterator é lazy e quando um consumidor dispara a execução;
+- como uma trait bound restringe um generic e quando um lifetime precisa ser anotado.

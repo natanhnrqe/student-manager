@@ -38,19 +38,28 @@ fn total_entregues(pedidos: &[Pedido]) -> f64 {
 /// Retorne o nome do primeiro cliente com pedido ainda não entregue.
 /// Se todos estiverem entregues (ou a lista estiver vazia), retorne None.
 fn primeiro_cliente_pendente(pedidos: &[Pedido]) -> Option<String> {
-    todo!("iter -> find -> map")
+    let a = pedidos
+        .iter()
+        .find(|&p| !p.entregue)
+        .map(|c| c.cliente.clone());
+    a
 }
 
 /// Retorne `(quantidade_de_pedidos, valor_total)` usando `fold`.
 /// Para lista vazia, retorne `(0, 0.0)`.
 fn total_e_quantidade(pedidos: &[Pedido]) -> (usize, f64) {
-    todo!("fold com acumulador (quantidade, total)")
+    pedidos
+        .iter()
+        .fold((0usize, 0.0), |(quantidade, total), pedido| {
+            (quantidade + 1, total + pedido.valor)
+        })
 }
 
 /// Faça trim, converta para i32 e dobre o valor.
 /// Use `.parse::<i32>()` e `.map(...)`; não use unwrap.
 fn parse_e_dobrar(texto: &str) -> Result<i32, std::num::ParseIntError> {
-    todo!("trim + parse + map")
+    let limpo = texto.trim();
+    limpo.parse::<i32>().map(|n| n * 2)
 }
 
 fn main() {
